@@ -1,0 +1,1462 @@
+<!DOCTYPE html> 
+<html lang="hi"> 
+<head> 
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+ 
+<title>Number Sense & Addition</title> 
+ 
+<style> 
+*{ 
+  box-sizing:border-box; 
+} 
+ 
+body{ 
+  margin:0; 
+  font-family:Arial, sans-serif; 
+  background: 
+    linear-gradient(#eeeeee 1px, transparent 1px), 
+    linear-gradient(90deg,#eeeeee 1px,transparent 1px); 
+  background-size:25px 25px; 
+  color:#111; 
+} 
+ 
+button,input{ 
+  font-family:inherit; 
+} 
+ 
+.screen{ 
+  display:none; 
+  min-height:100vh; 
+  padding:25px; 
+} 
+ 
+.screen.active{ 
+  display:block; 
+} 
+ 
+/* ---------------- HOME ---------------- */ 
+ 
+.home{ 
+  max-width:1100px; 
+  margin:auto; 
+  text-align:center; 
+} 
+ 
+.main-title{ 
+  margin-top:50px; 
+  font-size:58px; 
+  font-weight:900; 
+  letter-spacing:2px; 
+} 
+ 
+.subtitle{ 
+  font-size:22px; 
+  margin:10px 0 35px; 
+} 
+ 
+.menu{ 
+  display:flex; 
+  justify-content:center; 
+  gap:25px; 
+  flex-wrap:wrap; 
+} 
+ 
+.menu-card{ 
+  width:320px; 
+  min-height:190px; 
+  border:5px solid #222; 
+  border-radius:25px; 
+  background:white; 
+  padding:25px; 
+  cursor:pointer; 
+  box-shadow:0 8px 0 #222; 
+  transition:.2s; 
+} 
+ 
+.menu-card:hover{ 
+  transform:translateY(-5px); 
+} 
+ 
+.menu-card h2{ 
+  font-size:32px; 
+  margin:10px 0; 
+} 
+ 
+.menu-card p{ 
+  font-size:19px; 
+} 
+ 
+/* ---------------- COMMON ---------------- */ 
+ 
+.topbar{ 
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between; 
+  max-width:1250px; 
+  margin:auto; 
+  gap:15px; 
+} 
+ 
+.topbar h1{ 
+  font-size:42px; 
+  margin:10px; 
+} 
+ 
+.back-btn{ 
+  border:none; 
+  background:#222; 
+  color:white; 
+  padding:12px 20px; 
+  border-radius:12px; 
+  font-size:18px; 
+  cursor:pointer; 
+} 
+ 
+.container{ 
+  max-width:1250px; 
+  margin:15px auto; 
+} 
+ 
+.panel{ 
+  background:white; 
+  border:3px solid #222; 
+  border-radius:20px; 
+  padding:20px; 
+  margin-bottom:20px; 
+} 
+ 
+/* ---------------- INPUT ---------------- */ 
+ 
+.input-area{ 
+  text-align:center; 
+} 
+ 
+.input-area input{ 
+  width:280px; 
+  padding:14px; 
+  font-size:25px; 
+  text-align:center; 
+  border:3px solid #222; 
+  border-radius:12px; 
+} 
+ 
+.action-btn{ 
+  margin:10px; 
+  padding:13px 25px; 
+  border:none; 
+  border-radius:12px; 
+  background:#222; 
+  color:white; 
+  font-size:19px; 
+  cursor:pointer; 
+} 
+ 
+.presets{ 
+  display:flex; 
+  justify-content:center; 
+  flex-wrap:wrap; 
+  gap:10px; 
+  margin-top:15px; 
+} 
+ 
+.preset{ 
+  padding:10px 18px; 
+  background:#f3f3f3; 
+  border:2px solid #333; 
+  border-radius:10px; 
+  cursor:pointer; 
+  font-size:18px; 
+} 
+ 
+/* =====================================================
+   NEW PLACE VALUE SCREEN
+===================================================== */
+ 
+.pv-number{ 
+  text-align:center; 
+  font-size:55px; 
+  font-weight:900; 
+  margin:20px 0; 
+  letter-spacing:10px; 
+} 
+ 
+.pv-number span{ 
+  padding:4px 8px; 
+  border-radius:10px; 
+} 
+ 
+.place-table{ 
+  display:grid; 
+  grid-template-columns:repeat(4,1fr); 
+  border:3px solid #111; 
+  margin-top:20px; 
+} 
+ 
+.place-cell{ 
+  min-height:100px; 
+  border-right:2px solid #111; 
+  border-bottom:2px solid #111; 
+  display:flex; 
+  flex-direction:column; 
+  justify-content:center; 
+  align-items:center; 
+  padding:10px; 
+} 
+ 
+.place-cell:nth-child(4n){ 
+  border-right:0; 
+} 
+ 
+.place-head{ 
+  background:#dff1ff; 
+  font-size:22px; 
+  font-weight:bold; 
+} 
+ 
+.place-digit{ 
+  font-size:38px; 
+  font-weight:900; 
+} 
+ 
+.place-value{ 
+  font-size:20px; 
+  font-weight:bold; 
+  color:#444; 
+} 
+ 
+/* =====================================================
+   DRAG DROP PLACE VALUE ACTIVITY
+===================================================== */
+ 
+.pv-activity{ 
+  margin-top:35px; 
+  padding:25px; 
+  border:3px solid #111; 
+  border-radius:20px; 
+  background:#f9fcff; 
+} 
+ 
+.pv-activity-title{ 
+  text-align:center; 
+  font-size:30px; 
+  font-weight:900; 
+  margin-bottom:8px; 
+} 
+ 
+.pv-activity-subtitle{ 
+  text-align:center; 
+  font-size:19px; 
+  color:#555; 
+  margin-bottom:25px; 
+} 
+ 
+.pv-baskets{ 
+  display:flex; 
+  justify-content:center; 
+  align-items:flex-end; 
+  flex-wrap:wrap; 
+  gap:35px; 
+  margin-top:25px; 
+} 
+ 
+.pv-basket-wrap{ 
+  width:190px; 
+  text-align:center; 
+} 
+ 
+.pv-basket-label{ 
+  font-size:21px; 
+  font-weight:900; 
+  margin-bottom:8px; 
+} 
+ 
+.pv-basket{ 
+  position:relative; 
+  width:175px; 
+  min-height:125px; 
+  margin:auto; 
+  padding:35px 10px 12px; 
+  background: 
+    repeating-linear-gradient( 
+      0deg, 
+      #d8a15b 0px, 
+      #d8a15b 8px, 
+      #c48b43 9px, 
+      #c48b43 12px 
+    ); 
+  border:4px solid #111; 
+  border-radius:15px 15px 28px 28px; 
+  display:flex; 
+  flex-wrap:wrap; 
+  justify-content:center; 
+  align-content:flex-start; 
+  gap:5px; 
+  transition:.2s; 
+} 
+ 
+.pv-basket::before{ 
+  content:""; 
+  position:absolute; 
+  top:-18px; 
+  left:22px; 
+  right:22px; 
+  height:32px; 
+  border:6px solid #111; 
+  border-bottom:0; 
+  border-radius:40px 40px 0 0; 
+} 
+ 
+.pv-basket.drag-over{ 
+  transform:scale(1.05); 
+  box-shadow:0 0 0 5px #ffd329; 
+} 
+ 
+.pv-basket.correct{ 
+  box-shadow:0 0 0 5px #45b96b; 
+} 
+ 
+.pv-basket.wrong{ 
+  animation:shake .25s; 
+  box-shadow:0 0 0 5px #ef3d35; 
+} 
+ 
+@keyframes shake{ 
+  0%{transform:translateX(0);} 
+  25%{transform:translateX(-7px);} 
+  50%{transform:translateX(7px);} 
+  75%{transform:translateX(-7px);} 
+  100%{transform:translateX(0);} 
+} 
+ 
+.pv-values-area{ 
+  margin-top:35px; 
+  padding:20px; 
+  border:3px dashed #111; 
+  border-radius:18px; 
+  background:white; 
+} 
+ 
+.pv-values-title{ 
+  text-align:center; 
+  font-size:23px; 
+  font-weight:bold; 
+  margin-bottom:18px; 
+} 
+ 
+.pv-values{ 
+  min-height:90px; 
+  display:flex; 
+  flex-wrap:wrap; 
+  justify-content:center; 
+  align-items:center; 
+  gap:15px; 
+} 
+ 
+.pv-value-card{ 
+  min-width:105px; 
+  padding:15px 20px; 
+  background:#fff; 
+  border:3px solid #111; 
+  border-radius:12px; 
+  box-shadow:4px 4px 0 #111; 
+  font-size:25px; 
+  font-weight:900; 
+  text-align:center; 
+  cursor:grab; 
+  user-select:none; 
+  transition:.15s; 
+} 
+ 
+.pv-value-card:hover{ 
+  transform:translateY(-4px); 
+} 
+ 
+.pv-value-card:active{ 
+  cursor:grabbing; 
+} 
+ 
+.pv-value-card.used{ 
+  display:none; 
+} 
+ 
+.pv-feedback{ 
+  text-align:center; 
+  min-height:35px; 
+  margin-top:18px; 
+  font-size:20px; 
+  font-weight:bold; 
+} 
+ 
+/* =====================================================
+   PLACE VALUE POPUP
+===================================================== */
+ 
+.pv-popup-bg{ 
+  position:fixed; 
+  inset:0; 
+  background:rgba(0,0,0,.65); 
+  display:none; 
+  justify-content:center; 
+  align-items:center; 
+  z-index:9999; 
+  padding:20px; 
+} 
+ 
+.pv-popup{ 
+  width:min(700px,95vw); 
+  max-height:90vh; 
+  overflow:auto; 
+  background:white; 
+  border:4px solid #111; 
+  border-radius:25px; 
+  padding:30px; 
+  box-shadow:10px 10px 0 #111; 
+} 
+ 
+.pv-popup h2{ 
+  text-align:center; 
+  font-size:32px; 
+  margin:0 0 10px; 
+} 
+ 
+.pv-popup-number{ 
+  text-align:center; 
+  font-size:45px; 
+  font-weight:900; 
+  margin-bottom:25px; 
+} 
+ 
+.pv-explain-row{ 
+  background:#f5f8fa; 
+  border:3px solid #111; 
+  border-radius:14px; 
+  padding:16px; 
+  margin:12px 0; 
+  font-size:20px; 
+  line-height:1.5; 
+} 
+ 
+.pv-popup-close{ 
+  display:block; 
+  margin:25px auto 0; 
+  background:#111; 
+  color:white; 
+  border:3px solid #111; 
+  border-radius:12px; 
+  padding:13px 30px; 
+  font-size:19px; 
+  font-weight:bold; 
+  cursor:pointer; 
+} 
+ 
+/* =====================================================
+   ADDITION
+===================================================== */
+ 
+.problem{ 
+  text-align:center; 
+  font-size:42px; 
+  font-weight:bold; 
+  margin:10px; 
+} 
+ 
+.addition-board{ 
+  background:white; 
+  border:4px solid #222; 
+  border-radius:15px; 
+  overflow:hidden; 
+} 
+ 
+.add-grid{ 
+  display:grid; 
+  grid-template-columns:repeat(3,1fr); 
+} 
+ 
+.add-grid.four{ 
+  grid-template-columns:repeat(4,1fr); 
+} 
+ 
+.add-cell{ 
+  min-height:270px; 
+  border-right:4px solid #222; 
+  border-bottom:4px solid #222; 
+  position:relative; 
+  padding:10px; 
+} 
+ 
+.add-cell:last-child{ 
+  border-right:none; 
+} 
+ 
+.add-cell h2{ 
+  text-align:center; 
+  margin:0; 
+  padding:8px; 
+  font-size:27px; 
+} 
+ 
+.thousands h2{ 
+  color:#d8a900; 
+} 
+ 
+.hundreds h2{ 
+  color:#1769c2; 
+} 
+ 
+.tens h2{ 
+  color:#168c4b; 
+} 
+ 
+.ones h2{ 
+  color:#e31b23; 
+} 
+ 
+.row-label{ 
+  font-size:42px; 
+  font-weight:bold; 
+  text-align:left; 
+  padding-left:12px; 
+} 
+ 
+.shapes{ 
+  display:flex; 
+  flex-wrap:wrap; 
+  justify-content:center; 
+  align-items:center; 
+  gap:10px; 
+  min-height:190px; 
+  padding:10px; 
+} 
+ 
+.circle{ 
+  width:52px; 
+  height:52px; 
+  border-radius:50%; 
+  background:#ef2b2b; 
+  border:3px solid #111; 
+  cursor:pointer; 
+} 
+ 
+.rectangle{ 
+  width:38px; 
+  height:70px; 
+  background:#29a85a; 
+  border:3px solid #111; 
+  cursor:pointer; 
+} 
+ 
+.square{ 
+  width:60px; 
+  height:60px; 
+  background:#3d82d7; 
+  border:3px solid #111; 
+  cursor:pointer; 
+} 
+ 
+.triangle{ 
+  width:0; 
+  height:0; 
+  border-left:34px solid transparent; 
+  border-right:34px solid transparent; 
+  border-bottom:62px solid #f4c400; 
+  cursor:pointer; 
+} 
+ 
+.result-section{ 
+  background:white; 
+  border:4px solid #222; 
+  border-radius:18px; 
+  margin-top:20px; 
+  padding:20px; 
+} 
+ 
+.result-section h2{ 
+  text-align:center; 
+  font-size:32px; 
+} 
+ 
+.final-answer-box{ 
+  margin-top:25px; 
+  padding:22px; 
+  border:3px solid #222; 
+  border-radius:18px; 
+  background:#f8fafc; 
+} 
+ 
+.final-answer-title{ 
+  text-align:center; 
+  font-size:28px; 
+  font-weight:900; 
+  margin-bottom:18px; 
+} 
+ 
+.result-columns{ 
+  display:flex; 
+  justify-content:center; 
+  gap:20px; 
+  flex-wrap:wrap; 
+} 
+ 
+.result-card{ 
+  flex:0 0 165px; 
+  min-height:140px; 
+  padding:16px 12px; 
+  text-align:center; 
+  border:3px solid #222; 
+  border-radius:15px; 
+  background:#ffffff; 
+  display:flex; 
+  flex-direction:column; 
+  align-items:center; 
+  justify-content:center; 
+  gap:8px; 
+} 
+ 
+.result-number{ 
+  font-size:36px; 
+  font-weight:900; 
+  line-height:1.1; 
+} 
+ 
+.result-label{ 
+  font-size:18px; 
+  font-weight:bold; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+} 
+ 
+.result-value{ 
+  font-size:20px; 
+} 
+ 
+.final-total{ 
+  text-align:center; 
+  margin-top:18px; 
+  font-size:26px; 
+  font-weight:900; 
+} 
+ 
+.explanation{ 
+  margin-top:20px; 
+  padding:20px; 
+  background:#fffbea; 
+  border:3px solid #e0b400; 
+  border-radius:15px; 
+  font-size:21px; 
+  line-height:1.6; 
+} 
+ 
+.regroup{ 
+  text-align:center; 
+  margin-top:20px; 
+  font-size:22px; 
+  font-weight:bold; 
+} 
+ 
+.regroup-item{ 
+  display:inline-block; 
+  padding:12px 18px; 
+  margin:7px; 
+  background:#f5f5f5; 
+  border-radius:12px; 
+  border:2px solid #555; 
+} 
+ 
+@media(max-width:700px){ 
+  .main-title{ 
+    font-size:40px; 
+  } 
+ 
+  .topbar h1{ 
+    font-size:28px; 
+  } 
+ 
+  .problem{ 
+    font-size:30px; 
+  } 
+ 
+  .add-cell{ 
+    min-height:220px; 
+  } 
+ 
+  .circle{ 
+    width:40px; 
+    height:40px; 
+  } 
+ 
+  .rectangle{ 
+    width:30px; 
+    height:55px; 
+  } 
+ 
+  .square{ 
+    width:45px; 
+    height:45px; 
+  } 
+ 
+  .place-table{ 
+    grid-template-columns:repeat(2,1fr); 
+  } 
+ 
+  .place-cell:nth-child(4n){ 
+    border-right:2px solid #111; 
+  } 
+ 
+  .place-cell:nth-child(2n){ 
+    border-right:0; 
+  } 
+ 
+  .pv-baskets{ 
+    gap:25px; 
+  } 
+ 
+  .pv-basket-wrap{ 
+    width:160px; 
+  } 
+ 
+  .pv-basket{ 
+    width:150px; 
+  } 
+ 
+  .result-card{ 
+    flex:0 0 140px; 
+  } 
+} 
+</style> 
+</head> 
+ 
+<body> 
+ 
+<!-- ===================================================== 
+     HOME SCREEN
+===================================================== --> 
+ 
+<section id="home" class="screen active"> 
+  <div class="home"> 
+    <div class="main-title">PLACE VALUE SENSE</div> 
+    <div class="subtitle">संख्या को समझें • आकृतियों से सीखें • गणित को महसूस करें</div> 
+ 
+    <div class="menu"> 
+      <div class="menu-card" onclick="showScreen('placeValueScreen')"> 
+        <div style="font-size:55px;">🔢</div> 
+        <h2>Place Value</h2> 
+        <p>Ones, Tens, Hundreds और Thousands को समझें।</p> 
+      </div> 
+ 
+      <div class="menu-card" onclick="showScreen('additionScreen')"> 
+        <div style="font-size:55px;">➕</div> 
+        <h2>Addition (1 to 4 Digit Numbers)</h2> 
+        <p>0 से 9999 तक की संख्याओं का जोड़ आकृतियों और regrouping से समझें।</p> 
+      </div> 
+    </div> 
+  </div> 
+</section> 
+ 
+<!-- ===================================================== 
+     PLACE VALUE SCREEN
+===================================================== --> 
+ 
+<section id="placeValueScreen" class="screen"> 
+  <div class="topbar"> 
+    <button class="back-btn" onclick="showScreen('home')">← Back</button> 
+    <h1>PLACE VALUE</h1> 
+    <div></div> 
+  </div> 
+ 
+  <div class="container"> 
+    <div class="panel input-area"> 
+      <h2>कोई संख्या लिखें</h2> 
+      <input id="pvInput" type="number" min="0" max="9999" placeholder="जैसे 5876"> 
+      <br> 
+      <button class="action-btn" onclick="showPlaceValue()">Show Place Value</button> 
+ 
+      <h3>या कोई संख्या चुनें</h3> 
+      <div class="presets"> 
+        <button class="preset" onclick="setPV(5876)">5876</button> 
+        <button class="preset" onclick="setPV(4265)">4265</button> 
+        <button class="preset" onclick="setPV(3094)">3094</button> 
+        <button class="preset" onclick="setPV(7502)">7502</button> 
+        <button class="preset" onclick="setPV(542)">542</button> 
+      </div> 
+ 
+      <div class="pv-activity"> 
+        <div class="pv-activity-title">अब Place Value पहचानो</div> 
+        <div class="pv-activity-subtitle">नीचे दिए गए values को सही basket में drag करो।</div> 
+        <div id="pvBaskets" class="pv-baskets"></div> 
+ 
+        <div class="pv-values-area"> 
+          <div class="pv-values-title">Values</div> 
+          <div id="pvValues" class="pv-values"></div> 
+        </div> 
+ 
+        <div id="pvFeedback" class="pv-feedback"></div> 
+      </div> 
+    </div> 
+ 
+    <div id="pvResult" class="panel" style="display:none;"> 
+      <div id="pvNumber" class="pv-number"></div> 
+      <div id="placeTable" class="place-table"></div> 
+    </div> 
+  </div> 
+</section> 
+ 
+<!-- ===================================================== 
+     ADDITION SCREEN (0 TO 4 DIGIT)
+===================================================== --> 
+ 
+<section id="additionScreen" class="screen"> 
+  <div class="topbar"> 
+    <button class="back-btn" onclick="showScreen('home')">← Back</button> 
+    <h1>ADDITION (1 TO 4 DIGIT NUMBERS)</h1> 
+    <div></div> 
+  </div> 
+ 
+  <div class="container"> 
+    <div class="panel input-area"> 
+      <h2>दो संख्याएँ चुनें (0 से 9999)</h2> 
+      <input id="num1" type="number" min="0" max="9999" placeholder="पहली संख्या (0–9999)"> 
+      <input id="num2" type="number" min="0" max="9999" placeholder="दूसरी संख्या (0–9999)"> 
+      <br> 
+      <button class="action-btn" onclick="startAddition()">शुरू करें</button> 
+ 
+      <h3>उदाहरण चुनें</h3> 
+      <div class="presets"> 
+        <button class="preset" onclick="setAddition(0,8)">0 + 8</button> 
+        <button class="preset" onclick="setAddition(7,6)">7 + 6</button> 
+        <button class="preset" onclick="setAddition(24,35)">24 + 35</button> 
+        <button class="preset" onclick="setAddition(542,136)">542 + 136</button> 
+        <button class="preset" onclick="setAddition(327,245)">327 + 245</button> 
+        <button class="preset" onclick="setAddition(1256,2314)">1256 + 2314</button> 
+      </div> 
+    </div> 
+ 
+    <div id="additionContent"></div> 
+  </div> 
+</section> 
+ 
+<!-- =====================================================
+     PLACE VALUE POPUP
+===================================================== -->
+ 
+<div id="pvPopupBg" class="pv-popup-bg"> 
+  <div class="pv-popup"> 
+    <h2>🎉 बहुत अच्छा!</h2> 
+    <div class="pv-popup-number" id="pvPopupNumber"></div> 
+    <div style="text-align:center;font-size:19px;margin-bottom:20px;"> 
+      अब देखो कि हर digit का क्या अर्थ है: 
+    </div> 
+    <div id="pvPopupContent"></div> 
+    <button class="pv-popup-close" onclick="closePVPopup()">ठीक है</button> 
+  </div> 
+</div> 
+ 
+<script> 
+/* ===================================================== 
+   SCREEN CONTROL
+===================================================== */ 
+ 
+function showScreen(id){ 
+  document.querySelectorAll('.screen').forEach(screen=>{ 
+    screen.classList.remove('active'); 
+  }); 
+ 
+  document.getElementById(id).classList.add('active'); 
+ 
+  window.scrollTo({ 
+    top:0, 
+    behavior:"smooth" 
+  }); 
+} 
+ 
+/* =====================================================
+   PLACE VALUE
+===================================================== */
+ 
+let currentPVNumber = 0; 
+ 
+let pvPlaces = [ 
+  { name:"Thousands", hindi:"हजार", short:"Th", value:1000 }, 
+  { name:"Hundreds", hindi:"सैकड़ा", short:"H", value:100 }, 
+  { name:"Tens", hindi:"दहाई", short:"T", value:10 }, 
+  { name:"Ones", hindi:"इकाई", short:"O", value:1 } 
+]; 
+ 
+function setPV(number){ 
+  document.getElementById("pvInput").value = number; 
+  showPlaceValue(); 
+} 
+ 
+function showPlaceValue(){ 
+  let input = document.getElementById("pvInput").value; 
+ 
+  if(input === ""){ 
+    alert("कृपया कोई संख्या लिखें।"); 
+    return; 
+  } 
+ 
+  let number = parseInt(input, 10); 
+ 
+  if(isNaN(number) || number < 0 || number > 9999){ 
+    alert("कृपया 0 से 9999 के बीच संख्या दें।"); 
+    return; 
+  } 
+ 
+  currentPVNumber = number; 
+  let str = String(number); 
+  let padded = str.padStart(4,"0"); 
+ 
+  document.getElementById("pvResult").style.display = "block"; 
+ 
+  let numberHTML = ""; 
+  padded.split("").forEach(digit=>{ 
+    numberHTML += `<span>${digit}</span>`; 
+  }); 
+  document.getElementById("pvNumber").innerHTML = numberHTML; 
+ 
+  let tableHTML = ""; 
+  pvPlaces.forEach(place=>{ 
+    tableHTML += ` 
+      <div class="place-cell place-head"> 
+        ${place.name} 
+        <small>${place.hindi}</small> 
+        <div>${place.short}</div> 
+      </div> 
+    `; 
+  }); 
+ 
+  pvPlaces.forEach((place,index)=>{ 
+    let digit = parseInt(padded[index], 10); 
+    let value = digit * place.value; 
+ 
+    tableHTML += ` 
+      <div class="place-cell"> 
+        <div class="place-digit">${digit}</div> 
+        <div class="place-value">${digit} × ${place.value} = ${value}</div> 
+      </div> 
+    `; 
+  }); 
+ 
+  document.getElementById("placeTable").innerHTML = tableHTML; 
+  createPVActivity(number); 
+} 
+ 
+/* =====================================================
+   CREATE DRAG DROP ACTIVITY
+===================================================== */
+ 
+function createPVActivity(number){ 
+  let str = String(number); 
+  let startIndex = 4 - str.length; 
+  let activePlaces = []; 
+ 
+  for(let i=startIndex; i<4; i++){ 
+    let digit = parseInt(str[i-startIndex], 10); 
+    let place = pvPlaces[i]; 
+ 
+    activePlaces.push({ 
+      name: place.name, 
+      hindi: place.hindi, 
+      value: place.value, 
+      digit: digit, 
+      placeIndex: i 
+    }); 
+  } 
+ 
+  let baskets = document.getElementById("pvBaskets"); 
+  baskets.innerHTML = ""; 
+ 
+  activePlaces.forEach(place=>{ 
+    let wrapper = document.createElement("div"); 
+    wrapper.className = "pv-basket-wrap"; 
+ 
+    let label = document.createElement("div"); 
+    label.className = "pv-basket-label"; 
+    label.innerHTML = `${place.name}<br><small>${place.hindi}</small>`; 
+ 
+    let basket = document.createElement("div"); 
+    basket.className = "pv-basket"; 
+    basket.dataset.answer = place.digit * place.value; 
+    basket.dataset.digit = place.digit; 
+    basket.dataset.place = place.name; 
+    basket.dataset.unit = place.value; 
+ 
+    basket.addEventListener("dragover", function(e){ 
+      e.preventDefault(); 
+      basket.classList.add("drag-over"); 
+    }); 
+ 
+    basket.addEventListener("dragleave", function(){ 
+      basket.classList.remove("drag-over"); 
+    }); 
+ 
+    basket.addEventListener("drop", function(e){ 
+      e.preventDefault(); 
+      basket.classList.remove("drag-over"); 
+ 
+      let cardId = e.dataTransfer.getData("text/plain"); 
+      let card = document.getElementById(cardId); 
+      if(!card) return; 
+ 
+      let value = parseInt(card.dataset.value, 10); 
+      let answer = parseInt(basket.dataset.answer, 10); 
+ 
+      if(value === answer){ 
+        basket.classList.add("correct"); 
+        card.classList.add("used"); 
+ 
+        let placed = document.createElement("div"); 
+        placed.style.background = "white"; 
+        placed.style.border = "2px solid #111"; 
+        placed.style.borderRadius = "8px"; 
+        placed.style.padding = "5px 10px"; 
+        placed.style.fontWeight = "bold"; 
+        placed.innerText = value; 
+ 
+        basket.appendChild(placed); 
+        document.getElementById("pvFeedback").innerHTML = "✅ सही! बहुत अच्छा।"; 
+        checkPVComplete(); 
+      }else{ 
+        basket.classList.add("wrong"); 
+        document.getElementById("pvFeedback").innerHTML = "❌ यह value इस basket में नहीं जाएगी। फिर से सोचो।"; 
+        setTimeout(()=>{ 
+          basket.classList.remove("wrong"); 
+        }, 500); 
+      } 
+    }); 
+ 
+    wrapper.appendChild(label); 
+    wrapper.appendChild(basket); 
+    baskets.appendChild(wrapper); 
+  }); 
+ 
+  let values = activePlaces.map(place => place.digit * place.value); 
+  values = shuffleArray(values); 
+ 
+  let valuesArea = document.getElementById("pvValues"); 
+  valuesArea.innerHTML = ""; 
+ 
+  values.forEach((value,index)=>{ 
+    let card = document.createElement("div"); 
+    card.className = "pv-value-card"; 
+    card.id = "pvCard_" + index; 
+    card.dataset.value = value; 
+    card.draggable = true; 
+    card.innerText = value; 
+ 
+    card.addEventListener("dragstart", function(e){ 
+      e.dataTransfer.setData("text/plain", card.id); 
+    }); 
+ 
+    valuesArea.appendChild(card); 
+  }); 
+ 
+  document.getElementById("pvFeedback").innerHTML = "ऊपर दिए values को सही basket में drag करो।"; 
+} 
+ 
+function shuffleArray(array){ 
+  let arr = [...array]; 
+  for(let i=arr.length-1; i>0; i--){ 
+    let j = Math.floor(Math.random() * (i+1)); 
+    [arr[i], arr[j]] = [arr[j], arr[i]]; 
+  } 
+  return arr; 
+} 
+ 
+function checkPVComplete(){ 
+  let remaining = document.querySelectorAll("#pvValues .pv-value-card:not(.used)"); 
+  if(remaining.length === 0){ 
+    document.getElementById("pvFeedback").innerHTML = "🎉 सभी values सही जगह रख दिए गए!"; 
+    setTimeout(showPVPopup, 500); 
+  } 
+} 
+ 
+function showPVPopup(){ 
+  let number = currentPVNumber; 
+  document.getElementById("pvPopupNumber").innerText = number; 
+ 
+  let content = document.getElementById("pvPopupContent"); 
+  content.innerHTML = ""; 
+ 
+  let str = String(number); 
+  let startIndex = 4 - str.length; 
+ 
+  for(let i=startIndex; i<4; i++){ 
+    let digit = parseInt(str[i-startIndex], 10); 
+    let place = pvPlaces[i]; 
+ 
+    if(digit === 0) continue; 
+ 
+    let placeValue = digit * place.value; 
+    let row = document.createElement("div"); 
+    row.className = "pv-explain-row"; 
+    row.innerHTML = ` 
+      <b style="font-size:28px;">${placeValue}</b> का मतलब है <b>${digit} ${place.hindi}</b> 
+      <br> 
+      ${digit} × ${place.value} = <b>${placeValue}</b> 
+    `; 
+    content.appendChild(row); 
+  } 
+ 
+  document.getElementById("pvPopupBg").style.display = "flex"; 
+} 
+ 
+function closePVPopup(){ 
+  document.getElementById("pvPopupBg").style.display = "none"; 
+} 
+ 
+/* ===================================================== 
+   ADDITION (0 TO 4 DIGIT)
+===================================================== */ 
+ 
+function setAddition(a,b){ 
+  document.getElementById("num1").value = a; 
+  document.getElementById("num2").value = b; 
+  startAddition(); 
+} 
+ 
+function startAddition(){ 
+  let raw1 = document.getElementById("num1").value.trim(); 
+  let raw2 = document.getElementById("num2").value.trim(); 
+ 
+  if(raw1 === "" || raw2 === ""){ 
+    alert("कृपया दोनों संख्याएँ लिखें।"); 
+    return; 
+  } 
+ 
+  let a = parseInt(raw1, 10); 
+  let b = parseInt(raw2, 10); 
+ 
+  if(isNaN(a) || isNaN(b) || a < 0 || b < 0 || a > 9999 || b > 9999){ 
+    alert("कृपया 0 से 9999 (0 से 4 digit) के बीच संख्या डालें।"); 
+    return; 
+  } 
+ 
+  renderAddition(a,b); 
+} 
+ 
+function createShapes(count, type){ 
+  let html = ""; 
+  for(let i=0; i<count; i++){ 
+    html += `<div class="${type}" title="${type}"></div>`; 
+  } 
+  return html; 
+} 
+ 
+function getDigits(number){ 
+  let padded = number.toString().padStart(4, "0"); 
+  return { 
+    thousands: parseInt(padded[0], 10) || 0, 
+    hundreds: parseInt(padded[1], 10) || 0, 
+    tens: parseInt(padded[2], 10) || 0, 
+    ones: parseInt(padded[3], 10) || 0 
+  }; 
+} 
+ 
+function renderAddition(a,b){ 
+  let d1 = getDigits(a); 
+  let d2 = getDigits(b); 
+  let sum = a + b; 
+ 
+  let maxDigits = Math.max( 
+    a.toString().length, 
+    b.toString().length, 
+    sum.toString().length 
+  ); 
+ 
+  let showThousands = maxDigits >= 4; 
+  let showHundreds = maxDigits >= 3; 
+  let showTens = maxDigits >= 2; 
+ 
+  let colCount = 1 + (showTens ? 1 : 0) + (showHundreds ? 1 : 0) + (showThousands ? 1 : 0); 
+  let gridStyle = `grid-template-columns:repeat(${colCount},1fr);`; 
+ 
+  let html = ` 
+    <div class="problem">${a} + ${b}</div> 
+    <div class="addition-board"> 
+      <div class="add-grid" style="${gridStyle}"> 
+  `; 
+ 
+  if(showThousands){ 
+    html += ` 
+      <div class="add-cell thousands"> 
+        <h2>THOUSANDS</h2> 
+        <div class="row-label">${d1.thousands}</div> 
+        <div class="shapes">${createShapes(d1.thousands,"triangle")}</div> 
+        <div class="row-label">${d2.thousands}</div> 
+        <div class="shapes">${createShapes(d2.thousands,"triangle")}</div> 
+      </div> 
+    `; 
+  } 
+ 
+  if(showHundreds){ 
+    html += ` 
+      <div class="add-cell hundreds"> 
+        <h2>HUNDREDS</h2> 
+        <div class="row-label">${d1.hundreds}</div> 
+        <div class="shapes">${createShapes(d1.hundreds,"square")}</div> 
+        <div class="row-label">${d2.hundreds}</div> 
+        <div class="shapes">${createShapes(d2.hundreds,"square")}</div> 
+      </div> 
+    `; 
+  } 
+ 
+  if(showTens){ 
+    html += ` 
+      <div class="add-cell tens"> 
+        <h2>TENS</h2> 
+        <div class="row-label">${d1.tens}</div> 
+        <div class="shapes">${createShapes(d1.tens,"rectangle")}</div> 
+        <div class="row-label">${d2.tens}</div> 
+        <div class="shapes">${createShapes(d2.tens,"rectangle")}</div> 
+      </div> 
+    `; 
+  } 
+ 
+  html += ` 
+    <div class="add-cell ones"> 
+      <h2>ONES</h2> 
+      <div class="row-label">${d1.ones}</div> 
+      <div class="shapes">${createShapes(d1.ones,"circle")}</div> 
+      <div class="row-label">${d2.ones}</div> 
+      <div class="shapes">${createShapes(d2.ones,"circle")}</div> 
+    </div> 
+      </div> 
+    </div> 
+ 
+    <div class="result-section"> 
+      <h2>अब जोड़ को समझते हैं</h2> 
+      <div id="additionSteps"></div> 
+    </div> 
+  `; 
+ 
+  document.getElementById("additionContent").innerHTML = html; 
+  calculateSteps(a,b,showThousands,showHundreds,showTens); 
+} 
+ 
+function calculateSteps(a,b,showThousands,showHundreds,showTens){ 
+  let d1 = getDigits(a); 
+  let d2 = getDigits(b); 
+ 
+  let ones = d1.ones + d2.ones; 
+  let tens = d1.tens + d2.tens; 
+  let hundreds = d1.hundreds + d2.hundreds; 
+  let thousands = d1.thousands + d2.thousands; 
+ 
+  let carryTens = Math.floor(ones/10); 
+  let finalOnes = ones % 10; 
+ 
+  tens += carryTens; 
+ 
+  let carryHundreds = Math.floor(tens/10); 
+  let finalTens = tens % 10; 
+ 
+  hundreds += carryHundreds; 
+ 
+  let carryThousands = Math.floor(hundreds/10); 
+  let finalHundreds = hundreds % 10; 
+ 
+  thousands += carryThousands; 
+ 
+  let answer = 
+    thousands * 1000 + 
+    finalHundreds * 100 + 
+    finalTens * 10 + 
+    finalOnes; 
+ 
+  let html = ""; 
+ 
+  html += ` 
+    <div class="explanation"> 
+      <b>STEP 1 — ONES</b><br><br> 
+      ${d1.ones} Ones + ${d2.ones} Ones = <b>${ones} Ones</b> 
+  `; 
+ 
+  if(ones >= 10){ 
+    html += ` 
+      <br><br> 
+      10 Ones को हम बदल सकते हैं:<br><br> 
+      <b>10 🔴 Ones = 1 
+        <svg width="10" height="20" style="vertical-align: middle; margin-right: 6px;"> 
+          <rect width="10" height="20" fill="#22C55E" stroke="#000000" stroke-width="2" /> 
+        </svg>Ten 
+      </b><br><br> 
+      इसलिए ${ones} Ones में <b>${carryTens} Ten</b> और <b>${finalOnes} Ones</b> बचेंगे। 
+    `; 
+  } 
+ 
+  html += `</div>`; 
+ 
+  if(showTens || tens > 0){ 
+    html += ` 
+      <div class="explanation"> 
+        <b>STEP 2 — TENS</b><br><br> 
+        ${d1.tens} Tens + ${d2.tens} Tens ${carryTens ? `+ ${carryTens} carried Ten` : ""} = <b>${tens} Tens</b> 
+    `; 
+ 
+    if(tens >= 10){ 
+      html += ` 
+        <br><br> 
+        10 Tens को बदलेंगे:<br><br> 
+        <b>10 
+          <svg width="10" height="20" style="vertical-align: middle; margin-right: 6px;"> 
+            <rect width="10" height="20" fill="#22C55E" stroke="#000000" stroke-width="2" /> 
+          </svg>Tens = 1 
+          <svg width="18" height="18" viewBox="0 0 18 18" style="vertical-align: middle; margin-right: 6px;"> 
+            <rect x="1" y="1" width="16" height="16" fill="#3B82F6" stroke="#000000" stroke-width="2" /> 
+          </svg>Hundred 
+        </b><br><br> 
+        इसलिए ${tens} Tens में <b>${carryHundreds} Hundred</b> और <b>${finalTens} Tens</b> बचेंगे। 
+      `; 
+    } 
+ 
+    html += `</div>`; 
+  } 
+ 
+  if(showHundreds || hundreds > 0){ 
+    html += ` 
+      <div class="explanation"> 
+        <b>STEP 3 — HUNDREDS</b><br><br> 
+        ${d1.hundreds} Hundreds + ${d2.hundreds} Hundreds ${carryHundreds ? `+ ${carryHundreds} carried Hundred` : ""} = <b>${hundreds} Hundreds</b> 
+    `; 
+ 
+    if(hundreds >= 10){ 
+      html += ` 
+        <br><br> 
+        10 Hundreds को बदलेंगे:<br><br> 
+        <b>10 
+          <svg width="18" height="18" viewBox="0 0 18 18" style="vertical-align: middle; margin-right: 6px;"> 
+            <rect x="1" y="1" width="16" height="16" fill="#3B82F6" stroke="#000000" stroke-width="2" /> 
+          </svg>Hundreds = 1 
+          <svg width="20" height="20" viewBox="0 0 100 100" style="vertical-align: middle; margin-right: 6px;"> 
+            <polygon points="50,5 95,95 5,95" fill="#EAB308" /> 
+          </svg>Thousand 
+        </b><br><br> 
+        इसलिए ${hundreds} Hundreds में <b>${carryThousands} Thousand</b> और <b>${finalHundreds} Hundreds</b> बचेंगे। 
+      `; 
+    } 
+ 
+    html += `</div>`; 
+  } 
+ 
+  if(showThousands || thousands > 0){ 
+    html += ` 
+      <div class="explanation"> 
+        <b>STEP 4 — THOUSANDS</b><br><br> 
+        ${d1.thousands} Thousands + ${d2.thousands} Thousands ${carryThousands ? `+ ${carryThousands} carried Thousand` : ""} = <b>${thousands} Thousands</b> 
+      </div> 
+    `; 
+  } 
+ 
+  let cardsHtml = ""; 
+ 
+  if(showThousands || thousands > 0){ 
+    cardsHtml += ` 
+      <div class="result-card"> 
+        <div class="result-number">${thousands}</div> 
+        <div class="result-label"> 
+          <svg width="20" height="20" viewBox="0 0 100 100" style="vertical-align: middle; margin-right: 6px;"> 
+            <polygon points="50,10 90,90 10,90" fill="#EAB308" /> 
+          </svg> 
+          Thousand 
+        </div> 
+        <b class="result-value">${thousands * 1000}</b> 
+      </div> 
+    `; 
+  } 
+ 
+  if(showHundreds || finalHundreds > 0){ 
+    cardsHtml += ` 
+      <div class="result-card"> 
+        <div class="result-number">${finalHundreds}</div> 
+        <div class="result-label"> 
+          <svg width="18" height="18" viewBox="0 0 18 18" style="vertical-align: middle; margin-right: 6px;"> 
+            <rect x="1" y="1" width="16" height="16" fill="#3B82F6" stroke="#000000" stroke-width="2" /> 
+          </svg> 
+          Hundred 
+        </div> 
+        <b class="result-value">${finalHundreds * 100}</b> 
+      </div> 
+    `; 
+  } 
+ 
+  if(showTens || finalTens > 0){ 
+    cardsHtml += ` 
+      <div class="result-card"> 
+        <div class="result-number">${finalTens}</div> 
+        <div class="result-label"> 
+          <svg width="10" height="20" style="vertical-align: middle; margin-right: 6px;"> 
+            <rect width="10" height="20" fill="#22C55E" stroke="#000000" stroke-width="2" /> 
+          </svg> 
+          Ten 
+        </div> 
+        <b class="result-value">${finalTens * 10}</b> 
+      </div> 
+    `; 
+  } 
+ 
+  cardsHtml += ` 
+    <div class="result-card"> 
+      <div class="result-number">${finalOnes}</div> 
+      <div class="result-label">🔴 One</div> 
+      <b class="result-value">${finalOnes}</b> 
+    </div> 
+  `; 
+ 
+  let pvBreakdownParts = []; 
+  if(thousands > 0) pvBreakdownParts.push(`${thousands} × 1000`); 
+  if(showHundreds || finalHundreds > 0) pvBreakdownParts.push(`${finalHundreds} × 100`); 
+  if(showTens || finalTens > 0) pvBreakdownParts.push(`${finalTens} × 10`); 
+  pvBreakdownParts.push(`${finalOnes}`); 
+ 
+  html += ` 
+    <div class="final-answer-box"> 
+      <div class="final-answer-title">FINAL ANSWER</div> 
+      <div class="result-columns"> 
+        ${cardsHtml} 
+      </div> 
+      <div class="final-total">Total = ${answer}</div> 
+    </div> 
+ 
+    <div class="explanation"> 
+      <b>हमारे उत्तर को place value के रूप में देखें:</b> 
+      <br><br> 
+      ${pvBreakdownParts.join(" + ")} 
+      <br><br> 
+      = <b>${answer}</b> 
+    </div> 
+ 
+    <div class="regroup"> 
+      <div class="regroup-item"> 
+        🔴 10 Ones = 
+        <svg width="10" height="20" style="vertical-align: middle; margin-right: 6px;"> 
+          <rect width="10" height="20" fill="#22C55E" stroke="#000000" stroke-width="2" /> 
+        </svg> 1 Ten 
+      </div> 
+ 
+      <div class="regroup-item"> 
+        <svg width="10" height="20" style="vertical-align: middle; margin-right: 6px;"> 
+          <rect width="10" height="20" fill="#22C55E" stroke="#000000" stroke-width="2" /> 
+        </svg> 10 Tens = 
+        <svg width="18" height="18" viewBox="0 0 18 18" style="vertical-align: middle; margin-right: 6px;"> 
+          <rect x="1" y="1" width="16" height="16" fill="#3B82F6" stroke="#000000" stroke-width="2" /> 
+        </svg> 1 Hundred 
+      </div> 
+ 
+      <div class="regroup-item"> 
+        <svg width="18" height="18" viewBox="0 0 18 18" style="vertical-align: middle; margin-right: 6px;"> 
+          <rect x="1" y="1" width="16" height="16" fill="#3B82F6" stroke="#000000" stroke-width="2" /> 
+        </svg> 10 Hundreds = 
+        <svg width="20" height="20" viewBox="0 0 100 100" style="vertical-align: middle; margin-right: 6px;"> 
+          <polygon points="50,5 95,95 5,95" fill="#EAB308" /> 
+        </svg> 1 Thousand 
+      </div> 
+    </div> 
+  `; 
+ 
+  document.getElementById("additionSteps").innerHTML = html; 
+} 
+</script> 
+</body> 
+</html>
